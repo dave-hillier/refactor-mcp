@@ -52,8 +52,9 @@ internal static class RefactoringHelpers
         EnsureMsBuildRegistered();
         var host = MefHostServices.Create(MSBuildMefHostServices.DefaultAssemblies);
         var workspace = MSBuildWorkspace.Create(host);
-        workspace.WorkspaceFailed += (_, e) =>
-            Console.Error.WriteLine(e.Diagnostic.Message);
+        // The registration lives as long as the workspace, so it is not disposed.
+        _ = workspace.RegisterWorkspaceFailedHandler(e =>
+            Console.Error.WriteLine(e.Diagnostic.Message));
         return workspace;
     }
 

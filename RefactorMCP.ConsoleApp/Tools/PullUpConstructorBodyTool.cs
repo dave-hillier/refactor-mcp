@@ -305,9 +305,11 @@ public static class PullUpConstructorBodyTool
             }
         }
 
+        // Implicit calls, the base() a subclass constructor makes without
+        // writing it, were checked above; only written uses are left.
         var implicitConstructor = baseClass.InstanceConstructors.First();
         var references = await SymbolFinder.FindReferencesAsync(implicitConstructor, solution, cancellationToken);
-        return references.SelectMany(r => r.Locations).Any();
+        return references.SelectMany(r => r.Locations).Any(l => !l.IsImplicit);
     }
 
     /// <summary>The constructor without the moved statements, chaining to the base constructor that now runs them.</summary>
