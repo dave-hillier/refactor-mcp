@@ -399,6 +399,8 @@ internal static class TypeRefactoringHelpers
         var beforeId = DocumentationCommentId.CreateDeclarationId(before);
         if (beforeId == DocumentationCommentId.CreateDeclarationId(after))
             return true;
+        if (beforeId is null)
+            return false;
 
         var current = DocumentationCommentId.GetFirstSymbolForDeclarationId(beforeId, compilation);
         if (current is null)

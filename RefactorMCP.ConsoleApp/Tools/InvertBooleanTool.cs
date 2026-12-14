@@ -92,9 +92,9 @@ public static class InvertBooleanTool
                     || n is SingleVariableDesignationSyntax d && d.Identifier.ValueText == newName))
                 throw new McpException($"Error: The name '{newName}' is already declared where '{symbol.Name}' is");
         }
-        else if (symbol.ContainingType.GetMembers(newName).Any())
+        else if (symbol.ContainingType is { } containingType && containingType.GetMembers(newName).Any())
         {
-            throw new McpException($"Error: '{symbol.ContainingType.Name}' already has a member named '{newName}'");
+            throw new McpException($"Error: '{containingType.Name}' already has a member named '{newName}'");
         }
     }
 

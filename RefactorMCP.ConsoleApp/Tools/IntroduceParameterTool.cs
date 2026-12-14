@@ -29,8 +29,8 @@ public static class IntroduceParameterTool
         if (NameOf(declaration) != methodName)
             throw new McpException($"Error: Selected code is not within method '{methodName}'");
 
-        var model = await document.GetSemanticModelAsync();
-        var method = (IMethodSymbol)model!.GetDeclaredSymbol(declaration)!;
+        var model = (await document.GetSemanticModelAsync())!;
+        var method = (IMethodSymbol)model.GetDeclaredSymbol(declaration)!;
         var uses = ParameterUses(model, expression, method);
         EnsureNameIsFree(model, declaration, expression, parameterName);
 

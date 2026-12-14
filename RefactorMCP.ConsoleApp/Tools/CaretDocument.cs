@@ -106,7 +106,7 @@ internal sealed class CaretDocument
 
     /// <summary>Whether control can run off the end of the statements, rather than always jumping away.</summary>
     public bool EndPointIsReachable(IReadOnlyList<StatementSyntax> statements) =>
-        statements.Count == 0 || Model.AnalyzeControlFlow(statements[0], statements[^1]).EndPointIsReachable;
+        statements.Count == 0 || Model.AnalyzeControlFlow(statements[0], statements[^1])!.EndPointIsReachable;
 
     /// <summary>The statement without the blank lines that separated it from what came before.</summary>
     public static T WithoutLeadingBlankLines<T>(T node) where T : SyntaxNode

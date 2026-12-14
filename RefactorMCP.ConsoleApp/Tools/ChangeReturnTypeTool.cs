@@ -129,10 +129,10 @@ public static class ChangeReturnTypeTool
         var changed = solution;
         foreach (var (documentId, marks) in edits.Marks)
         {
-            var root = await solution.GetDocument(documentId)!.GetSyntaxRootAsync(cancellationToken);
+            var root = (await solution.GetDocument(documentId)!.GetSyntaxRootAsync(cancellationToken))!;
             annotated = annotated.WithDocumentSyntaxRoot(
                 documentId,
-                root!.ReplaceNodes(marks.Keys, (original, current) => current.WithAdditionalAnnotations(marks[original])));
+                root.ReplaceNodes(marks.Keys, (original, current) => current.WithAdditionalAnnotations(marks[original])));
             changed = changed.WithDocumentSyntaxRoot(
                 documentId,
                 root.ReplaceNodes(marks.Keys, (original, current) =>

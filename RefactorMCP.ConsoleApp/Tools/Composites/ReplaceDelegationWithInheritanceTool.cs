@@ -257,7 +257,7 @@ internal sealed class Inheritance
         foreach (var member in declaration.Members.Except(forwarding))
         {
             var names = member is FieldDeclarationSyntax field
-                ? field.Declaration.Variables.Select(v => v.Identifier.ValueText)
+                ? field.Declaration.Variables.Select(v => (string?)v.Identifier.ValueText)
                 : new[] { model.GetDeclaredSymbol(member)?.Name };
             foreach (var name in names.OfType<string>())
             {
