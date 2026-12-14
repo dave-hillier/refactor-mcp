@@ -134,11 +134,11 @@ public static class ConsolidateDuplicateConditionalFragmentsTool
     /// </summary>
     private static void EnsureConditionsIndependent(IReadOnlyList<StatementSyntax> moved, IReadOnlyList<ExpressionSyntax> conditions, SemanticModel model)
     {
-        var written = model.AnalyzeDataFlow(moved[0], moved[^1]).WrittenInside;
+        var written = model.AnalyzeDataFlow(moved[0], moved[^1])!.WrittenInside;
         var read = conditions
             .SelectMany(c => c.DescendantNodesAndSelf().OfType<SimpleNameSyntax>())
             .Select(name => model.GetSymbolInfo(name).Symbol)
-            .Where(symbol => symbol is not null)
+            .OfType<ISymbol>()
             .ToList();
         var readsState = read.Any(symbol => symbol is IFieldSymbol { IsConst: false } or IPropertySymbol or IMethodSymbol { MethodKind: MethodKind.Ordinary } or IEventSymbol);
 

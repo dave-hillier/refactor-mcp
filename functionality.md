@@ -3,8 +3,8 @@
 A Model Context Protocol (MCP) server providing automated refactoring tools for C# code transformation.
 
 Using:
-- Microsoft.CodeAnalysis.CSharp (4.14.0), 
-- Microsoft.CodeAnalysis.CSharp.Workspaces (4.14.0), 
+- Microsoft.CodeAnalysis.CSharp (5.0.0), 
+- Microsoft.CodeAnalysis.CSharp.Workspaces (5.0.0), 
 - Microsoft.CodeAnalysis.CSharp.MSBuild
 - ModelContextProtocol (0.2.0-preview.3)
 

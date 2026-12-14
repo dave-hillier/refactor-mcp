@@ -95,7 +95,7 @@ public static class ConvertLambdaToMethodGroupTool
             if (argument.NameColon != null ||
                 argument.Expression is not IdentifierNameSyntax name ||
                 !SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name, cancellationToken).Symbol, parameterSymbols[i]) ||
-                argument.RefKindKeyword.Kind() != RefKindKeyword(parameterSymbols[i]))
+                !argument.RefKindKeyword.IsKind(RefKindKeyword(parameterSymbols[i])))
             {
                 return null;
             }

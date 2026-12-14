@@ -210,7 +210,7 @@ internal sealed class MethodObjectExtraction
                     break;
 
                 case LocalDeclarationStatementSyntax statement
-                    when statement.Declaration.Variables.Any(v => _locals.Contains(model.GetDeclaredSymbol(v)!)):
+                    when statement.Declaration.Variables.Any(v => model.GetDeclaredSymbol(v) is ILocalSymbol local && _locals.Contains(local)):
                     rewrites[node] = current => current.WithAdditionalAnnotations(ConvertedDeclaration);
                     break;
 
@@ -337,7 +337,7 @@ internal sealed class MethodObjectExtraction
         var fields = FieldNames().ToHashSet(StringComparer.Ordinal);
         var declared = body.DescendantNodes().Select(node => node switch
         {
-            VariableDeclaratorSyntax variable when _locals.Contains(model.GetDeclaredSymbol(variable)!) => null,
+            VariableDeclaratorSyntax variable when model.GetDeclaredSymbol(variable) is ILocalSymbol local && _locals.Contains(local) => null,
             VariableDeclaratorSyntax variable => variable.Identifier.ValueText,
             ParameterSyntax parameter => parameter.Identifier.ValueText,
             SingleVariableDesignationSyntax designation => designation.Identifier.ValueText,

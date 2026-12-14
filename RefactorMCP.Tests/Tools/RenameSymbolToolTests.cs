@@ -53,6 +53,45 @@ public class Sample
     }
 
     [Fact]
+    public async Task RenameSymbol_FieldNamedField_RenamesUseInsideAccessor()
+    {
+        // In C# 14 `field` inside an accessor means the backing field. The
+        // project's own language version decides, not the newest one Roslyn knows.
+        const string initialCode = """
+public class FieldKeywordSample
+{
+    private int field;
+    public int Value { get { return field; } set { field = value; } }
+}
+""";
+
+        const string expectedCode = """
+public class FieldKeywordSample
+{
+    private int count;
+    public int Value { get { return count; } set { count = value; } }
+}
+""";
+
+        await LoadSolutionTool.LoadSolution(SolutionPath, null, CancellationToken.None);
+        var testFile = Path.Combine(TestOutputPath, "RenameFieldKeyword.cs");
+        await TestUtilities.CreateTestFile(testFile, initialCode);
+        var solution = await RefactoringHelpers.GetOrLoadSolution(SolutionPath);
+        var project = solution.Projects.First();
+        RefactoringHelpers.AddDocumentToProject(project, testFile);
+
+        var result = await RenameSymbolTool.RenameSymbol(
+            SolutionPath,
+            testFile,
+            "field",
+            "count");
+
+        Assert.Contains("Successfully renamed", result);
+        var fileContent = await File.ReadAllTextAsync(testFile);
+        Assert.Equal(expectedCode, fileContent.Replace("\r\n", "\n"));
+    }
+
+    [Fact]
     public async Task RenameSymbol_InvalidName_ThrowsMcpException()
     {
         const string initialCode = """

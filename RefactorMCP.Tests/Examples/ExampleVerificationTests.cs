@@ -42,7 +42,7 @@ public class ExampleVerificationTests : TestBase
         var sourceFile = Path.Combine(ExamplesRoot, "ExtractMethodExample.cs");
         var code = await File.ReadAllTextAsync(sourceFile);
 
-        var testFile = await AddToSolutionAsync("ExtractMethodExample.cs", code);
+        var testFile = await AddExampleToSolutionAsync("ExtractMethodExample.cs", code);
 
         // Extract the validation block (lines 26-49 in the original)
         var result = await ExtractMethodTool.ExtractMethod(
@@ -86,7 +86,7 @@ public class ExampleVerificationTests : TestBase
         var sourceFile = Path.Combine(ExamplesRoot, "IntroduceVariableExample.cs");
         var code = await File.ReadAllTextAsync(sourceFile);
 
-        var testFile = await AddToSolutionAsync("IntroduceVariableExample.cs", code);
+        var testFile = await AddExampleToSolutionAsync("IntroduceVariableExample.cs", code);
 
         // Introduce variable for the filtered transactions expression (using range format)
         var result = await IntroduceVariableTool.IntroduceVariable(
@@ -121,7 +121,7 @@ public class ExampleVerificationTests : TestBase
         var sourceFile = Path.Combine(ExamplesRoot, "MoveInstanceMethodExample.cs");
         var code = await File.ReadAllTextAsync(sourceFile);
 
-        var testFile = await AddToSolutionAsync("MoveInstanceMethodExample.cs", code);
+        var testFile = await AddExampleToSolutionAsync("MoveInstanceMethodExample.cs", code);
 
         var targetFile = Path.Combine(TestOutputPath, "PricingCalculator.cs");
 
@@ -163,7 +163,7 @@ public class ExampleVerificationTests : TestBase
         var sourceFile = Path.Combine(ExamplesRoot, "ConvertToStaticExample.cs");
         var code = await File.ReadAllTextAsync(sourceFile);
 
-        var testFile = await AddToSolutionAsync("ConvertToStaticExample.cs", code);
+        var testFile = await AddExampleToSolutionAsync("ConvertToStaticExample.cs", code);
 
         var result = await MakeMethodStaticTool.MakeMethodStatic(
             SolutionPath,
@@ -196,7 +196,7 @@ public class ExampleVerificationTests : TestBase
         var sourceFile = Path.Combine(ExamplesRoot, "ExtractInterfaceExample.cs");
         var code = await File.ReadAllTextAsync(sourceFile);
 
-        var testFile = await AddToSolutionAsync("ExtractInterfaceExample.cs", code);
+        var testFile = await AddExampleToSolutionAsync("ExtractInterfaceExample.cs", code);
 
         var interfaceFile = Path.Combine(TestOutputPath, "IWeatherService.cs");
 
@@ -240,7 +240,7 @@ public class ExampleVerificationTests : TestBase
         var sourceFile = Path.Combine(ExamplesRoot, "SafeDeleteExample.cs");
         var code = await File.ReadAllTextAsync(sourceFile);
 
-        var testFile = await AddToSolutionAsync("SafeDeleteExample.cs", code);
+        var testFile = await AddExampleToSolutionAsync("SafeDeleteExample.cs", code);
 
         var result = await SafeDeleteSymbolTool.SafeDeleteMember(
             SolutionPath,
@@ -278,7 +278,7 @@ public class ExampleVerificationTests : TestBase
     /// Writes an example into the test output directory and adds it to the
     /// loaded solution, which the refactoring tools work on.
     /// </summary>
-    private async Task<string> AddToSolutionAsync(string fileName, string code)
+    private async Task<string> AddExampleToSolutionAsync(string fileName, string code)
     {
         UnloadSolutionTool.ClearSolutionCache();
         await LoadSolutionTool.LoadSolution(SolutionPath, null, CancellationToken.None);

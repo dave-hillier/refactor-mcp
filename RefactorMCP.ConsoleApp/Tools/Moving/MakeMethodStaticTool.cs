@@ -222,12 +222,13 @@ internal static class StaticConversion
 
             foreach (var parameter in added)
             {
-                if (!reference.Model.IsAccessible(reference.Invocation.SpanStart, parameter.Member!))
-                    throw new McpException($"Error: {parameter.Member!.Name} is not accessible where {method.Name} is called in {System.IO.Path.GetFileName(reference.Document.FilePath)}; pass the instance instead");
+                var member = parameter.Member!;
+                if (!reference.Model.IsAccessible(reference.Invocation.SpanStart, member))
+                    throw new McpException($"Error: {member.Name} is not accessible where {method.Name} is called in {System.IO.Path.GetFileName(reference.Document.FilePath)}; pass the instance instead");
 
                 ExpressionSyntax value = reference.IsOnThis
-                    ? SyntaxFactory.IdentifierName(parameter.Member.Name)
-                    : SyntaxFactory.MemberAccessExpression(SyntaxKind.SimpleMemberAccessExpression, reference.Receiver!.WithoutTrivia(), SyntaxFactory.IdentifierName(parameter.Member.Name));
+                    ? SyntaxFactory.IdentifierName(member.Name)
+                    : SyntaxFactory.MemberAccessExpression(SyntaxKind.SimpleMemberAccessExpression, reference.Receiver!.WithoutTrivia(), SyntaxFactory.IdentifierName(member.Name));
                 arguments.Add(SyntaxFactory.Argument(value));
             }
         }

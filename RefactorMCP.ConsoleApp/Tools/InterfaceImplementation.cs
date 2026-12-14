@@ -335,7 +335,11 @@ internal static class InterfaceImplementation
                 ? LiteralExpression(SyntaxKind.DefaultLiteralExpression, Token(SyntaxKind.DefaultKeyword))
                 : LiteralExpression(SyntaxKind.NullLiteralExpression);
 
-        var literal = ParseExpression(SymbolDisplay.FormatPrimitive(value, quoteStrings: true, useHexadecimalNumbers: false));
+        var text = SymbolDisplay.FormatPrimitive(value, quoteStrings: true, useHexadecimalNumbers: false);
+        if (text is null)
+            return LiteralExpression(SyntaxKind.DefaultLiteralExpression, Token(SyntaxKind.DefaultKeyword));
+
+        var literal = ParseExpression(text);
         return parameter.Type.TypeKind == TypeKind.Enum
             ? CastExpression(TypeFor(parameter.Type), ParenthesizedExpression(literal))
             : literal;
